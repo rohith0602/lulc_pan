@@ -1,0 +1,2 @@
+model,accuracy,precision,recall,f1_score,training_time_sec,inference_time_ms
+EfficientNet-B0,0.9491666666666667,0.9496122757728347,0.9491666666666667,0.9492032437002634,0.0,52.764

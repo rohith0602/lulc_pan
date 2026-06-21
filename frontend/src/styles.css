@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #080d1b;
+  --color-panel: #10182a;
+  --color-panelSoft: #17223a;
+  --color-line: #273653;
+  --color-accent: #38bdf8;
+  --color-green: #22c55e;
+  --color-amber: #f59e0b;
+  --shadow-glow: 0 18px 50px rgba(56, 189, 248, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(14, 165, 233, 0.18), transparent 28rem),
+    linear-gradient(135deg, #080d1b 0%, #101827 48%, #07111f 100%);
+  color: #f8fafc;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  border-radius: 0.375rem;
+  border: 1px solid #33415f;
+  background: #18223a;
+  padding: 0.55rem 0.85rem;
+  color: #f8fafc;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.btn:hover {
+  background: #22304d;
+  border-color: #38bdf8;
+}
+
+.btn-primary {
+  background: #0ea5e9;
+  border-color: #38bdf8;
+  color: #06111d;
+  font-weight: 700;
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid #263656;
+  background: #10182a;
+  padding: 0.65rem 0.75rem;
+  color: #f8fafc;
+}
+
+.formula {
+  border-radius: 0.375rem;
+  background: #10182a;
+  border: 1px solid #263656;
+  padding: 0.9rem;
+  color: #cbd5e1;
+}
+
+.app-shell {
+  min-height: 100vh;
+  color: #f8fafc;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: 18rem;
+  border-right: 1px solid rgba(71, 85, 105, 0.45);
+  background: rgba(9, 14, 27, 0.88);
+  backdrop-filter: blur(18px);
+  padding: 1.25rem;
+}
+
+.main-content {
+  min-height: 100vh;
+  padding-left: 18rem;
+}
+
+.page-wrap {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.dashboard-card {
+  border: 1px solid rgba(71, 85, 105, 0.45);
+  background: linear-gradient(180deg, rgba(16, 24, 42, 0.96), rgba(12, 19, 35, 0.96));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+  border-radius: 0.75rem;
+}
+
+.metric-card {
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  background: linear-gradient(135deg, rgba(23, 34, 58, 0.96), rgba(10, 17, 32, 0.96));
+  border-radius: 0.75rem;
+  padding: 1.1rem;
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background:
+    linear-gradient(110deg, rgba(8, 13, 27, 0.9), rgba(15, 23, 42, 0.72)),
+    url("https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1800&q=80");
+  background-size: cover;
+  background-position: center;
+  min-height: 22rem;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+}
+
+.hero-panel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(180deg, transparent, rgba(8, 13, 27, 0.95));
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  max-width: 58rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+  color: #7dd3fc;
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.gee-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: 1rem;
+}
+
+.gee-map {
+  position: relative;
+  min-height: 44rem;
+  overflow: hidden;
+  border: 1px solid rgba(71, 85, 105, 0.55);
+  border-radius: 0.5rem;
+  background: #d8e8df;
+}
+
+.gee-tiles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.gee-tiles img {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  filter: saturate(1.08) contrast(0.98) brightness(0.92);
+}
+
+.gee-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 13, 27, 0.08), rgba(9, 14, 27, 0.18)),
+    radial-gradient(circle at 50% 45%, transparent 0 48%, rgba(56, 189, 248, 0.08) 100%);
+  pointer-events: none;
+}
+
+.gee-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(14, 165, 233, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.14) 1px, transparent 1px);
+  background-size: 5rem 5rem;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.gee-toolbar,
+.gee-zoom,
+.gee-panel,
+.gee-scale {
+  position: absolute;
+  z-index: 5;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+}
+
+.gee-toolbar {
+  top: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.gee-toolbar button,
+.gee-zoom button {
+  border: 0;
+  background: transparent;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.gee-toolbar button {
+  min-width: 5rem;
+  padding: 0.55rem 0.8rem;
+  border-right: 1px solid rgba(15, 23, 42, 0.16);
+  font-size: 0.8rem;
+}
+
+.gee-toolbar button:last-child {
+  border-right: 0;
+}
+
+.gee-zoom {
+  top: 4.25rem;
+  left: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: 0.25rem;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.gee-zoom button {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.16);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.gee-zoom button:last-child {
+  border-bottom: 0;
+}
+
+.gee-sidecar {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.gee-scale {
+  left: 1rem;
+  bottom: 1rem;
+  width: 7rem;
+  border-bottom: 3px solid #111827;
+  border-left: 2px solid #111827;
+  border-right: 2px solid #111827;
+  color: #111827;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.gee-marker {
+  position: absolute;
+  z-index: 4;
+  width: 1.35rem;
+  height: 1.35rem;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(17, 24, 39, 0.78);
+  border-radius: 999px;
+  background: var(--marker-color);
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.76),
+    0 5px 12px rgba(15, 23, 42, 0.45);
+}
+
+.gee-marker span {
+  position: absolute;
+  inset: 0.27rem;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.gis-inference-map {
+  height: min(68vh, 42rem);
+  min-height: 32rem;
+  overflow: hidden;
+  border: 1px solid rgba(71, 85, 105, 0.58);
+  border-radius: 0.5rem;
+  background: #0b1220;
+}
+
+.gis-inference-map .leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #0b1220;
+  font-family: inherit;
+}
+
+.gis-inference-map .leaflet-control-layers,
+.gis-inference-map .leaflet-control-zoom a,
+.gis-inference-map .leaflet-popup-content-wrapper,
+.gis-inference-map .leaflet-popup-tip {
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.3);
+}
+
+.gis-inference-map .leaflet-control-zoom a {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.location-inference-marker {
+  display: grid;
+  place-items: center;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.95);
+  box-shadow:
+    0 0 0 4px rgba(8, 13, 27, 0.72),
+    0 12px 24px rgba(2, 6, 23, 0.45);
+}
+
+.location-inference-marker span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: inherit;
+  background: #ffffff;
+}
+
+.gis-result-image {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(71, 85, 105, 0.55);
+  background: #17223a;
+  object-fit: cover;
+}
+
+.gis-empty-panel {
+  display: grid;
+  min-height: 16rem;
+  place-items: center;
+  border: 1px dashed rgba(71, 85, 105, 0.8);
+  border-radius: 0.5rem;
+  background: rgba(23, 34, 58, 0.55);
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 1023px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    padding-left: 0;
+  }
+
+  .page-wrap {
+    padding: 1rem;
+  }
+
+  .gee-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .gee-map {
+    min-height: 36rem;
+  }
+}

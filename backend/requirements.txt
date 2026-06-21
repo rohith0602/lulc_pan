@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+torch
+torchvision
+scikit-learn
+opencv-python
+pillow
+pandas
+numpy
+requests
+joblib
+earthengine-api

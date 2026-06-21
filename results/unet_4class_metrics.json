@@ -1,0 +1,80 @@
+{
+  "model": "U-Net 4-class",
+  "status": "trained",
+  "checkpoint_path": "/Users/rohitharsha/Documents/lulc_india/GeoVision_AI/backend/models/unet_4class.pt",
+  "epochs": 3,
+  "batch_size": 8,
+  "learning_rate": 0.001,
+  "device": "cpu",
+  "training_time_sec": 281.182,
+  "train_pairs": 1600,
+  "validation_pairs": 400,
+  "history": {
+    "train_loss": [
+      0.7262,
+      0.4996,
+      0.4371
+    ],
+    "val_pixel_accuracy": [
+      0.8775,
+      0.9051,
+      0.9094
+    ],
+    "val_mean_iou": [
+      0.7759,
+      0.8186,
+      0.8272
+    ],
+    "val_mean_dice": [
+      0.8718,
+      0.8995,
+      0.9044
+    ]
+  },
+  "dataset": {
+    "dataset_dir": "/Users/rohitharsha/Documents/lulc_india/segmentation_4class",
+    "total_pairs": 2000,
+    "class_counts": {
+      "Builtup": 500,
+      "Cropland": 500,
+      "Forest": 500,
+      "Water": 500
+    },
+    "target_per_class": 500,
+    "ready": true
+  },
+  "pixel_accuracy": 0.9094,
+  "mean_iou": 0.8272,
+  "mean_dice": 0.9044,
+  "class_metrics": [
+    {
+      "class_name": "Builtup",
+      "iou": 0.7881,
+      "dice": 0.8815,
+      "target_pixels": 2036550,
+      "predicted_pixels": 2015902
+    },
+    {
+      "class_name": "Cropland",
+      "iou": 0.8313,
+      "dice": 0.9079,
+      "target_pixels": 6414992,
+      "predicted_pixels": 6568196
+    },
+    {
+      "class_name": "Forest",
+      "iou": 0.7733,
+      "dice": 0.8722,
+      "target_pixels": 4600623,
+      "predicted_pixels": 4457167
+    },
+    {
+      "class_name": "Water",
+      "iou": 0.916,
+      "dice": 0.9562,
+      "target_pixels": 5013611,
+      "predicted_pixels": 5024511
+    }
+  ],
+  "inference_time_ms": 18.127
+}
